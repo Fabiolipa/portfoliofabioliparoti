@@ -4,6 +4,18 @@
      pads against this instead of a repeated hardcoded number. Stepped
      down at the tablet/mobile breakpoints further below. */
   --gutter: 64px;
+
+  /* Accent red — single source of truth. Tuned as a slightly desaturated,
+     deeper vermilion rather than a pure electric red: still a strong signal
+     colour on the dark ground, but it reads as intentional instead of
+     stealing the eye from the photography. Change these three lines to
+     retune the whole site.
+       --red       base accent (text, borders, fills)
+       --red-deep  pressed/hover shade (a touch darker)
+       --red-rgb   same base as raw channels, for translucent glows */
+  --red: #d93a2f;
+  --red-deep: #c22f26;
+  --red-rgb: 217, 58, 47;
 }
 *,
 *::before,
@@ -112,19 +124,19 @@ body::before {
     transform: translate(0);
   }
   90% {
-    text-shadow: -3px 0 #ff2d2d, 3px 0 #26d9ff;
+    text-shadow: -3px 0 var(--red), 3px 0 #26d9ff;
     transform: translate(2px, -1px);
   }
   92% {
-    text-shadow: 3px 0 #ff2d2d, -3px 0 #26d9ff;
+    text-shadow: 3px 0 var(--red), -3px 0 #26d9ff;
     transform: translate(-2px, 1px);
   }
   94% {
-    text-shadow: -2px 0 #ff2d2d, 2px 0 #26d9ff;
+    text-shadow: -2px 0 var(--red), 2px 0 #26d9ff;
     transform: translate(1px, 0);
   }
   96% {
-    text-shadow: 2px 0 #ff2d2d, -2px 0 #26d9ff;
+    text-shadow: 2px 0 var(--red), -2px 0 #26d9ff;
     transform: translate(-1px, 0);
   }
   98% {
@@ -328,7 +340,7 @@ html.anim-ready [data-reveal].in > .rule {
   min-height: 40px;
 }
 .image-slot-placeholder small {
-  color: #ff2d2d;
+  color: var(--red);
   font-size: 9px;
   opacity: 0.75;
   word-break: break-all;
@@ -376,13 +388,13 @@ html.anim-ready [data-reveal].in > .rule {
   transform: scale(0.96);
 }
 .btn-r {
-  background: #ff2d2d;
+  background: var(--red);
   color: #f0ede8;
-  border-color: #ff2d2d;
+  border-color: var(--red);
 }
 .btn-r:hover {
   background: transparent;
-  color: #ff2d2d;
+  color: var(--red);
 }
 .btn-ol {
   background: transparent;
@@ -394,11 +406,11 @@ html.anim-ready [data-reveal].in > .rule {
 }
 .btn-dk {
   background: transparent;
-  color: #ff2d2d;
-  border-color: #ff2d2d;
+  color: var(--red);
+  border-color: var(--red);
 }
 .btn-dk:hover {
-  background: #ff2d2d;
+  background: var(--red);
   color: #080808;
 }
 
@@ -458,13 +470,13 @@ html.anim-ready [data-reveal].in > .rule {
     box-shadow 0.35s !important;
 }
 .svc-card:hover {
-  border-color: #ff2d2d;
+  border-color: var(--red);
   background: #0f0f0f;
   /* !important: svc-card is a direct child of the [data-reveal] grid,
      whose `transform: none` rule otherwise wins on specificity and
      silently cancels this lift. */
   transform: translateY(-6px) !important;
-  box-shadow: 0 24px 44px -24px rgba(255, 45, 45, 0.35);
+  box-shadow: 0 24px 44px -24px rgba(var(--red-rgb), 0.35);
   z-index: 2;
 }
 .svc-card p {
@@ -478,7 +490,7 @@ html.anim-ready [data-reveal].in > .rule {
   font-family: 'Space Mono', monospace;
   font-size: 9px;
   letter-spacing: 0.3em;
-  color: #ff2d2d;
+  color: var(--red);
   margin-bottom: 20px;
   transition:
     color 0.3s,
@@ -496,7 +508,7 @@ html.anim-ready [data-reveal].in > .rule {
   transition: color 0.3s;
 }
 .svc-card:hover .svc-h {
-  color: #ff2d2d;
+  color: var(--red);
 }
 
 /* ── Intro loader ── */
@@ -523,7 +535,7 @@ html.anim-ready [data-reveal].in > .rule {
 .intro-loader-square {
   width: 22px;
   height: 22px;
-  background: #ff2d2d;
+  background: var(--red);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -562,7 +574,7 @@ html.anim-ready [data-reveal].in > .rule {
   opacity: 0;
   width: 6px;
   height: 6px;
-  background: #ff2d2d;
+  background: var(--red);
   margin: -3px 0 0 -3px;
 }
 html.cursor-on.loaded .cursor-dot {
@@ -633,7 +645,7 @@ html.cursor-on.loaded .cursor-vf {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: #ff2d2d;
+  color: var(--red);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -643,7 +655,7 @@ html.cursor-on.loaded .cursor-vf {
   margin: -15px 0 0 -15px;
 }
 .cursor-vf.hover .vf-corner {
-  border-color: #ff2d2d;
+  border-color: var(--red);
 }
 .cursor-vf.view {
   width: 84px;
@@ -651,7 +663,7 @@ html.cursor-on.loaded .cursor-vf {
   margin: -42px 0 0 -42px;
 }
 .cursor-vf.view .vf-corner {
-  border-color: #ff2d2d;
+  border-color: var(--red);
 }
 .cursor-vf.view .vf-label {
   opacity: 1;
@@ -664,7 +676,7 @@ html.cursor-on.loaded .cursor-vf {
   left: 0;
   height: 2px;
   width: 0;
-  background: #ff2d2d;
+  background: var(--red);
   z-index: 9998;
   will-change: width;
 }
@@ -707,7 +719,7 @@ html.reduce .intro-loader {
   background: #080808;
 }
 ::-webkit-scrollbar-thumb {
-  background: #ff2d2d;
+  background: var(--red);
 }
 
 /* ── Shared section bits ── */
@@ -715,7 +727,7 @@ html.reduce .intro-loader {
   font-family: 'Space Mono', monospace;
   font-size: 9px;
   letter-spacing: 0.32em;
-  color: #ff2d2d;
+  color: var(--red);
   text-transform: uppercase;
   margin-bottom: 16px;
 }
@@ -743,7 +755,7 @@ html.reduce .intro-loader {
 .rule {
   width: 48px;
   height: 3px;
-  background: #ff2d2d;
+  background: var(--red);
   margin-bottom: 36px;
 }
 
@@ -779,7 +791,7 @@ html.reduce .intro-loader {
 .nav-mark {
   width: 28px;
   height: 28px;
-  background: #ff2d2d;
+  background: var(--red);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -904,10 +916,10 @@ html.reduce .intro-loader {
 }
 .nav-mobile-links a:active,
 .nav-mobile-links a:hover {
-  color: #ff2d2d;
+  color: var(--red);
 }
 .nav-mobile-cta {
-  color: #ff2d2d !important;
+  color: var(--red) !important;
 }
 .nav-mobile-foot {
   display: flex;
@@ -972,7 +984,7 @@ html.reduce .intro-loader {
   left: 0;
   bottom: 0;
   width: 3px;
-  background: #ff2d2d;
+  background: var(--red);
   z-index: 2;
 }
 .hero-content {
@@ -985,7 +997,7 @@ html.reduce .intro-loader {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: #ff2d2d;
+  background: var(--red);
   padding: 6px 14px;
   margin-bottom: 28px;
 }
@@ -1024,7 +1036,7 @@ html.reduce .intro-loader {
 .hero-meta-rule {
   height: 2px;
   width: 48px;
-  background: #ff2d2d;
+  background: var(--red);
   flex-shrink: 0;
 }
 .hero-meta-text {
@@ -1073,7 +1085,7 @@ html.reduce .intro-loader {
 
 /* ── Marquee ── */
 .marquee {
-  background: #ff2d2d;
+  background: var(--red);
   padding: 12px 0;
   overflow: hidden;
 }
@@ -1123,7 +1135,7 @@ html.reduce .intro-loader {
   bottom: -1px;
   left: 0;
   height: 3px;
-  background: #ff2d2d;
+  background: var(--red);
   transition:
     transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1179,7 +1191,7 @@ html.reduce .intro-loader {
   left: 0;
   right: 0;
   height: 2px;
-  background: #ff2d2d;
+  background: var(--red);
 }
 
 /* ── About ── */
@@ -1236,7 +1248,7 @@ html.reduce .intro-loader {
   font-family: 'Space Mono', monospace;
   font-size: 11px;
   line-height: 1.8;
-  color: #ff2d2d;
+  color: var(--red);
   margin-bottom: 48px;
 }
 
@@ -1292,7 +1304,7 @@ html.reduce .intro-loader {
 
 /* ── Contact ── */
 .contact {
-  background: #ff2d2d;
+  background: var(--red);
   padding: 100px 0;
   overflow: hidden;
 }
@@ -1377,7 +1389,7 @@ html.reduce .intro-loader {
 .quick-form-dot {
   width: 8px;
   height: 8px;
-  background: #ff2d2d;
+  background: var(--red);
   border-radius: 50%;
   animation: blink 1.4s ease-in-out infinite;
   flex-shrink: 0;
@@ -1390,7 +1402,7 @@ html.reduce .intro-loader {
   min-height: 12px;
 }
 .quick-form-note--alert {
-  color: #ff2d2d;
+  color: var(--red);
 }
 .f-lab {
   display: block;
@@ -1399,7 +1411,7 @@ html.reduce .intro-loader {
   font-weight: 700;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: #ff2d2d;
+  color: var(--red);
   margin-bottom: 7px;
 }
 .f-in {
@@ -1419,7 +1431,7 @@ html.reduce .intro-loader {
   color: #4a4a4a;
 }
 .f-in:focus {
-  border-bottom-color: #ff2d2d;
+  border-bottom-color: var(--red);
 }
 textarea.f-in {
   resize: vertical;
@@ -1440,7 +1452,7 @@ html.cursor-on select.f-in {
 }
 .qf-btn {
   margin-top: 6px;
-  background: #ff2d2d;
+  background: var(--red);
   color: #f0ede8;
   padding: 16px 26px;
   font-family: 'Space Mono', monospace;
@@ -1458,7 +1470,7 @@ html.cursor-on select.f-in {
     transform 0.2s;
 }
 .qf-btn:hover {
-  background: #e01f1f;
+  background: var(--red-deep);
   transform: translateY(-1px);
 }
 .qf-btn:active {
@@ -1469,7 +1481,7 @@ html.cursor-on select.f-in {
   cursor: not-allowed;
 }
 .qf-btn:disabled:hover {
-  background: #ff2d2d;
+  background: var(--red);
   transform: none;
 }
 
@@ -1495,14 +1507,14 @@ html.cursor-on select.f-in {
   font-size: 9px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: #ff2d2d;
+  color: var(--red);
   margin-bottom: 30px;
 }
 .footer-cta-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ff2d2d;
+  background: var(--red);
   animation: blink 1.4s ease-in-out infinite;
   flex-shrink: 0;
 }
@@ -1519,7 +1531,7 @@ html.cursor-on select.f-in {
   transition: color 0.3s ease;
 }
 .footer-cta-link:hover {
-  color: #ff2d2d;
+  color: var(--red);
 }
 .footer-cta-arrow {
   font-size: 0.4em;
@@ -1550,7 +1562,7 @@ html.cursor-on select.f-in {
 .footer-mark {
   width: 28px;
   height: 28px;
-  background: #ff2d2d;
+  background: var(--red);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1639,7 +1651,7 @@ html.cursor-on select.f-in {
   transition: color 0.2s;
 }
 .footer-top:hover {
-  color: #ff2d2d;
+  color: var(--red);
 }
 .footer-top span {
   display: inline-block;
@@ -1716,8 +1728,8 @@ html.cursor-on select.f-in {
   justify-content: center;
 }
 .lb-close:hover {
-  border-color: #ff2d2d;
-  color: #ff2d2d;
+  border-color: var(--red);
+  color: var(--red);
 }
 .lb-close:active {
   transform: scale(0.9);
@@ -1745,8 +1757,8 @@ html.cursor-on select.f-in {
     transform 0.15s;
 }
 .lb-arrow:hover {
-  border-color: #ff2d2d;
-  color: #ff2d2d;
+  border-color: var(--red);
+  color: var(--red);
 }
 .lb-arrow:active {
   transform: translateY(-50%) scale(0.9);
@@ -1777,7 +1789,7 @@ html.cursor-on select.f-in {
   font-family: 'Space Mono', monospace;
   font-size: 11px;
   letter-spacing: 0.25em;
-  color: #ff2d2d;
+  color: var(--red);
 }
 .lb-cap {
   font-family: 'Bebas Neue', sans-serif;
