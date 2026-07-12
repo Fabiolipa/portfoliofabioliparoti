@@ -5,17 +5,17 @@
      down at the tablet/mobile breakpoints further below. */
   --gutter: 64px;
 
-  /* Accent red — single source of truth. Tuned as a slightly desaturated,
-     deeper vermilion rather than a pure electric red: still a strong signal
-     colour on the dark ground, but it reads as intentional instead of
-     stealing the eye from the photography. Change these three lines to
-     retune the whole site.
+  /* Accent red — single source of truth. Clearly desaturated (‾50% sat,
+     down from the original electric 100%): a muted brick / terracotta red
+     that still reads as a red accent on the dark ground but stops shouting
+     and lets the photography lead. Change these three lines to retune the
+     whole site — lower the saturation further for an even more muted look.
        --red       base accent (text, borders, fills)
        --red-deep  pressed/hover shade (a touch darker)
        --red-rgb   same base as raw channels, for translucent glows */
-  --red: #d93a2f;
-  --red-deep: #c22f26;
-  --red-rgb: 217, 58, 47;
+  --red: #bb4b40;
+  --red-deep: #a23e34;
+  --red-rgb: 187, 75, 64;
 }
 *,
 *::before,
