@@ -16,7 +16,7 @@
 //  con scritto qual è quella foto — così sai sempre cosa manca.
 // ============================================================================
 
-export const images = {
+const paths = {
   // ---- HERO: sfondo che ruota ogni 3 secondi (4 foto, formato orizzontale) ----
   'hero-bg-1': '/photos/bianca%20atzei_61.jpg',
   'hero-bg-2': '/photos/Spettacolo%20fuoco.jpg',
@@ -61,3 +61,12 @@ export const images = {
   'sw-5': '/photos/h-4.jpg', // INSERISCI FOTO QUI
   'sw-6': '/photos/_DSC7961.jpg', // INSERISCI FOTO QUI
 };
+
+// In locale il sito sta su "/", online su "/portfoliofabioliparoti/": senza
+// questo prefisso i percorsi qui sopra punterebbero alla radice del dominio e
+// online tutte le foto darebbero 404. import.meta.env.BASE_URL vale "/" con
+// "npm run dev" e "/portfoliofabioliparoti/" nella build, quindi funziona in
+// entrambi i casi senza toccare le righe qui sopra.
+export const images = Object.fromEntries(
+  Object.entries(paths).map(([id, path]) => [id, import.meta.env.BASE_URL + path.replace(/^\//, '')]),
+);
